@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bs3uj86bors2y"]
+
+[ext_resource type="Script" uid="uid://cmbcbvaml3fj6" path="res://Ghost.cs" id="1_v5pp4"]
+
+[node name="Ghost" type="Sprite2D" unique_id=1424791108]
+script = ExtResource("1_v5pp4")

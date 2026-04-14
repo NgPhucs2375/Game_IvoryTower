@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://ls8bn5i6a0pk"]
+
+[ext_resource type="Texture2D" uid="uid://bdihqy43vy0yl" path="res://icon.svg" id="1_ypqmy"]
+[ext_resource type="Script" uid="uid://5xjwcxwrwewa" path="res://Player.cs" id="2_dyby8"]
+[ext_resource type="PackedScene" uid="uid://bs3uj86bors2y" path="res://ghost.tscn" id="3_dyby8"]
+[ext_resource type="Script" uid="uid://cgumdkrk7a3o4" path="res://Spikes.cs" id="4_7r4uk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jdko2"]
+radius = 81.928825
+
+[sub_resource type="Animation" id="Animation_7r4uk"]
+resource_name = "dash"
+
+[sub_resource type="Animation" id="Animation_jdko2"]
+resource_name = "fall"
+
+[sub_resource type="Animation" id="Animation_8we23"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_2lkkl"]
+resource_name = "jump"
+
+[sub_resource type="Animation" id="Animation_dyby8"]
+resource_name = "run"
+length = 3.1333334
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7r4uk"]
+_data = {
+&"dash": SubResource("Animation_7r4uk"),
+&"fall": SubResource("Animation_jdko2"),
+&"idle": SubResource("Animation_8we23"),
+&"jump": SubResource("Animation_2lkkl"),
+&"run": SubResource("Animation_dyby8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r4uk"]
+size = Vector2(305.5, 62)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2244m"]
+radius = 6.0
+height = 64.0
+
+[node name="World" type="Node2D" unique_id=1569943741]
+position = Vector2(584, 348)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=969144238 node_paths=PackedStringArray("_sprite")]
+z_index = 10
+position = Vector2(-30, -53)
+script = ExtResource("2_dyby8")
+GhostScene = ExtResource("3_dyby8")
+_sprite = NodePath("Avatar_Player")
+
+[node name="Avatar_Player" type="Sprite2D" parent="Player" unique_id=977096956]
+scale = Vector2(0.16601561, 0.16601564)
+texture = ExtResource("1_ypqmy")
+
+[node name="Vungvacham" type="CollisionShape2D" parent="Player" unique_id=92671721]
+scale = Vector2(0.16601561, 0.16601564)
+shape = SubResource("CircleShape2D_jdko2")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1037944037]
+position_smoothing_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=349153879]
+libraries/ = SubResource("AnimationLibrary_7r4uk")
+speed_scale = 1.5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=481918805]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1221457547]
+position = Vector2(-364.5, 239)
+shape = SubResource("RectangleShape2D_7r4uk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=779092313]
+position = Vector2(-127, 177)
+shape = SubResource("RectangleShape2D_7r4uk")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1622150153]
+position = Vector2(111, 115)
+shape = SubResource("RectangleShape2D_7r4uk")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2000565377]
+position = Vector2(-362, -11)
+shape = SubResource("RectangleShape2D_7r4uk")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1403130084]
+position = Vector2(360, 35)
+shape = SubResource("RectangleShape2D_7r4uk")
+
+[node name="Ghost" parent="." unique_id=1424791108 instance=ExtResource("3_dyby8")]
+z_index = 5
+scale = Vector2(-0.107210316, 0.21799782)
+texture = ExtResource("1_ypqmy")
+
+[node name="Spikes" type="Area2D" parent="." unique_id=1306549619]
+position = Vector2(106, 69)
+collision_layer = 2
+script = ExtResource("4_7r4uk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Spikes" unique_id=1473614322]
+position = Vector2(-1, -6.000001)
+scale = Vector2(0.10937485, 0.49218756)
+texture = ExtResource("1_ypqmy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spikes" unique_id=1877797192]
+position = Vector2(-1, -8)
+shape = SubResource("CapsuleShape2D_2244m")
